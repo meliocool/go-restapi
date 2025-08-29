@@ -1,0 +1,34 @@
+### Get All Categories
+GET http://localhost:3000/api/categories
+X-API-Key: LOVEMELOVEME
+Accept: application/json
+
+### Post a Category
+POST http://localhost:3000/api/categories
+Accept: application/json
+X-API-Key: LOVEMELOVEME
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### Get a Category By Id
+GET http://localhost:3000/api/categories/3
+X-API-Key: LOVEMELOVEME
+Accept: application/json
+
+### Update a Category By Id
+PUT http://localhost:3000/api/categories/10
+X-API-Key: LOVEMELOVEME
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Gaming"
+}
+
+### Delete a Category By Id
+DELETE http://localhost:3000/api/categories/4
+X-API-Key: LOVEMELOVEME
+Accept: application/json
