@@ -10,16 +10,16 @@ X-API-Key: LOVEMELOVEME
 Content-Type: application/json
 
 {
-  "name": ""
+  "name": "Gadget"
 }
 
 ### Get a Category By Id
-GET http://localhost:3000/api/categories/3
+GET http://localhost:3000/api/categories/1
 X-API-Key: LOVEMELOVEME
 Accept: application/json
 
 ### Update a Category By Id
-PUT http://localhost:3000/api/categories/10
+PUT http://localhost:3000/api/categories/1
 X-API-Key: LOVEMELOVEME
 Accept: application/json
 Content-Type: application/json
@@ -29,6 +29,6 @@ Content-Type: application/json
 }
 
 ### Delete a Category By Id
-DELETE http://localhost:3000/api/categories/4
+DELETE http://localhost:3000/api/categories/1
 X-API-Key: LOVEMELOVEME
 Accept: application/json

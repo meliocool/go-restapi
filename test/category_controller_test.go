@@ -4,8 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"github.com/go-playground/validator/v10"
 	_ "github.com/go-sql-driver/mysql"
+	"github.com/joho/godotenv"
 	"github.com/stretchr/testify/assert"
 	"io"
 	"meliocool/go-restapi/app"
@@ -17,13 +19,22 @@ import (
 	"meliocool/go-restapi/service"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strconv"
 	"strings"
 	"testing"
 )
 
+func TestMain(m *testing.M) {
+	if err := godotenv.Load("../.env"); err != nil {
+		panic("failed to load .env: " + err.Error())
+	}
+	os.Exit(m.Run())
+}
+
 func setupTestDB() *sql.DB {
-	db, err := sql.Open("mysql", "root:M3l1io0805@tcp(localhost:3306)/restapi-database-test")
+	fmt.Println("DSN =", os.Getenv("DB_DSN"))
+	db, err := sql.Open("mysql", os.Getenv("DB_DSN_TEST"))
 	helper.PanicIfError(err)
 
 	return db
